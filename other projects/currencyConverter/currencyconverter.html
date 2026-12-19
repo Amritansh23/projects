@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>currency converter</title>
+  <link href="currencyconverter.css" rel="stylesheet"/>
+</head>
+<body>
+  <div class="container">
+    <h2>currency converter</h2>
+    <form>
+      <div class="amount">
+        <p>enter amount</p>
+        <input value="1" type="text"/>
+      </div>
+      <div class="dropdown">
+        <div class="from">
+          <p>from</p>
+          <div class="select-container">
+            <img src="https://flagsapi.com/US/flat/64.png">
+            <select name="from"></select>
+          </div>
+        </div>
+        <div class="to">
+          <p>To</p>
+          <div class="select-container">
+            <img src="https://flagsapi.com/IN/flat/64.png"/>
+             <select name="to"></select>
+          </div>
+        </div>
+        </div>
+        <div class="msg">1 USD = 80 INR</div>
+        <button>get exchange rate</button>
+      
+    </form>
+  </div>
+  <script src="country.js"></script>
+<script src="currencyconverter.js"></script>
+</body>
+</html>
