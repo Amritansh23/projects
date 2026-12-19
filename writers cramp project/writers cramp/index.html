@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Writer's Cramp | ML Research Lab</title>
+<style>
+:root{--bg:#f5f7fb;--panel:#fff;--ink:#172033;--muted:#68748a;--line:#e7ebf2;--blue:#315efb;--blue2:#eaf0ff;--teal:#0f9d8a;--amber:#d88a16;--red:#d65b67;--shadow:0 12px 34px rgba(25,42,78,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button{font:inherit;cursor:pointer}.shell{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+.sidebar{background:#101a32;color:#dce5ff;padding:26px 17px;position:sticky;top:0;height:100vh}
+.brand{display:flex;gap:12px;align-items:center;padding:0 10px 28px}.logo{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,#6b8cff,#25c6b2);display:grid;place-items:center;color:white;font-weight:800;font-size:19px}.brand strong{display:block;color:#fff;font-size:15px}.brand small{color:#93a4ca;font-size:11px}
+.navlabel{font-size:10px;letter-spacing:1.5px;color:#8090b6;padding:10px 12px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#b9c6e5;text-align:left;padding:11px 12px;border-radius:10px;display:flex;gap:12px;align-items:center}.nav button:hover,.nav button.active{background:#23345d;color:#fff}.nav .ico{width:20px;text-align:center}.side-note{position:absolute;bottom:22px;left:20px;right:20px;background:#1b294b;border:1px solid #30416a;padding:13px;border-radius:12px;color:#aebcdd;font-size:11px}
+main{min-width:0;padding:30px clamp(18px,4vw,52px) 55px;max-width:1500px;width:100%;margin:auto}.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:28px}.eyebrow{color:var(--blue);font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase}.topbar h1{font-size:clamp(25px,3vw,34px);margin:4px 0 0;letter-spacing:-1px}.status{border:1px solid #ccebe5;color:#087c6d;background:#effbf8;padding:7px 12px;border-radius:99px;font-size:12px;font-weight:700}
+.page{display:none}.page.active{display:block}.intro{color:var(--muted);margin:5px 0 22px;max-width:800px}.grid{display:grid;gap:16px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin:20px 0}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:19px;box-shadow:var(--shadow);min-width:0}.stat-top{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.stat-value{font-size:30px;font-weight:800;letter-spacing:-1px;margin:8px 0 0}.stat-foot{font-size:11px;color:var(--muted)}.dot{width:9px;height:9px;border-radius:50%;background:var(--blue);margin-top:5px}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:28px 0 13px}.sectionhead h2{font-size:18px;margin:0;letter-spacing:-.3px}.sectionhead p{margin:3px 0 0;color:var(--muted);font-size:12px}.two{grid-template-columns:1.15fr .85fr}.three{grid-template-columns:repeat(3,1fr)}.barlist{display:grid;gap:15px;margin-top:15px}.barrow{display:grid;grid-template-columns:145px 1fr 30px;gap:10px;align-items:center;font-size:12px}.track{height:9px;background:#edf0f6;border-radius:99px;overflow:hidden}.fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#4772ff,#22b8a5)}.pill{font-size:11px;border-radius:99px;padding:4px 8px;background:var(--blue2);color:#3154bd;display:inline-block}.callout{background:#f1f6ff;border:1px solid #dce7ff;padding:16px;border-radius:13px;color:#34476d;font-size:13px}.warning{background:#fff8e9;border:1px solid #f5e4bd;color:#765315;padding:14px;border-radius:12px;font-size:12px}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:12px}th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted);font-weight:700;background:#fafbfe}td strong{font-weight:700}.metric{font-weight:800;color:#1b8a78}.chart{height:240px;display:flex;align-items:end;gap:13px;padding:20px 8px 25px;border-bottom:1px solid var(--line);position:relative}.chartcol{flex:1;display:flex;flex-direction:column;justify-content:end;align-items:center;height:100%;gap:7px;min-width:0}.chartbar{width:min(38px,75%);border-radius:7px 7px 2px 2px;background:linear-gradient(180deg,#6385ff,#315efb);min-height:4px}.chartcol span{font-size:10px;color:var(--muted);text-align:center;white-space:normal}.chartcol b{font-size:10px}.chartnote{font-size:11px;color:var(--muted);margin-top:10px}.featurelist{display:grid;gap:10px}.feature{display:flex;gap:11px;align-items:flex-start}.feature i{font-style:normal;background:#eef3ff;color:var(--blue);width:27px;height:27px;display:grid;place-items:center;border-radius:8px;flex:none}.feature strong{display:block;font-size:13px}.feature small{color:var(--muted);font-size:11px}.formgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:6px}.field select{width:100%;border:1px solid var(--line);border-radius:9px;padding:11px;background:white;color:var(--ink)}.primary{background:var(--blue);color:#fff;border:0;padding:11px 16px;border-radius:9px;font-weight:700;margin-top:15px}.result{display:none;margin-top:17px}.result.show{display:block}.muted{color:var(--muted)}.footer{margin-top:35px;padding-top:17px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}.tagrow{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.hypo{border-left:4px solid var(--blue)}.hypo.b{border-color:var(--teal)}.hypo.c{border-color:var(--amber)}.hypo.o{border-color:#9aa4b5}
+@media(max-width:950px){.shell{grid-template-columns:1fr}.sidebar{height:auto;position:relative;padding:14px}.brand{padding:0 5px 12px}.navlabel,.side-note{display:none}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:9px}.nav button .ico{display:none}main{padding-top:20px}.stats{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}}
+@media(max-width:560px){.stats,.three,.formgrid{grid-template-columns:1fr}.topbar{align-items:flex-start;flex-direction:column}.barrow{grid-template-columns:115px 1fr 24px}.card{padding:15px}}
+
+/* Medical background and research introduction */
+.info-section{margin:0 0 22px}.info-section h2{font-size:20px;letter-spacing:-.4px;margin:0 0 10px}.info-section h3{font-size:15px;margin:18px 0 8px}.info-section p,.info-section li{font-size:13px;color:#4f5d75}.info-section p{margin:8px 0}.info-section ul,.info-section ol{padding-left:20px;margin:8px 0}.info-section li{margin:7px 0}.info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.info-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:17px;min-width:0}.info-highlight{background:#f1f6ff;border:1px solid #dce7ff;border-radius:12px;padding:14px;color:#34476d;font-size:13px;margin:13px 0}.research-objective{margin-top:24px}.research-objective .objective-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;list-style:none;padding:0}.research-objective .objective-list li{margin:0;padding:13px;border:1px solid var(--line);border-radius:11px;background:#fbfcff}.research-objective .objective-list strong{display:block;color:var(--ink);margin-bottom:4px}.research-limit{background:#fff8e9;border:1px solid #f5e4bd;border-radius:12px;padding:15px;margin-top:14px}.info-section .disclaimer{font-size:12px;color:#68748a;margin-top:12px}
+@media(max-width:700px){.info-grid,.research-objective .objective-list{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <div class="brand"><div class="logo">WC</div><div><strong>Writer's Cramp</strong><small>ML RESEARCH LAB</small></div></div>
+  <div class="navlabel">WORKSPACE</div>
+  <nav class="nav" aria-label="Main navigation">
+    <button class="active" data-page="overview"><span class="ico">▦</span>Overview</button>
+    <button data-page="patients"><span class="ico">♙</span>Patient Dataset</button>
+    <button data-page="hypotheses"><span class="ico">⌘</span>Hypothesis Analysis</button>
+    <button data-page="models"><span class="ico">⌁</span>ML Models</button>
+    <button data-page="visuals"><span class="ico">▥</span>Visualisations</button>
+    <button data-page="demo"><span class="ico">✳</span>Prediction Demo</button>
+    <button data-page="research"><span class="ico">▤</span>Research & Limits</button>
+  </nav>
+  <div class="side-note"><strong>Research prototype</strong><br>Exploratory analysis only. Not a diagnostic or clinical prediction tool.</div>
+</aside>
+<main>
+<header class="topbar"><div><div class="eyebrow">B.Tech CSE · Machine Learning Research</div><h1 id="pageTitle">Research overview</h1></div><div class="status" id="backendStatus">● Connecting to Python backend…</div></header>
+
+<section class="page active" id="overview">
+<section class="card info-section" aria-labelledby="what-is-writers-cramp">
+  <h2 id="what-is-writers-cramp">What is Writer's Cramp?</h2>
+  <p>Writer's Cramp, medically known as <strong>Writer's Dystonia</strong>, is a neurological movement disorder classified as a type of <em>focal task-specific dystonia</em>. It causes involuntary muscle contractions during writing, making it difficult to control the movements of the hand and fingers.</p>
+  <div class="info-highlight"><strong>A distinctive feature:</strong> Difficulties may occur specifically during writing, while other everyday hand activities, such as eating, using a phone or holding objects, can remain relatively normal. However, this can vary between individuals.</div>
+  <h3>Common Symptoms</h3>
+  <div class="info-grid">
+    <div class="info-card"><strong>Pain and Tightness</strong><p>Pain, stiffness or tightness in the hand and fingers while writing.</p></div>
+    <div class="info-card"><strong>Involuntary Movements</strong><p>Uncontrolled shaking, trembling or muscle contractions.</p></div>
+    <div class="info-card"><strong>Difficulty Holding a Pen</strong><p>Problems maintaining a normal grip or controlling a pen.</p></div>
+    <div class="info-card"><strong>Abnormal Posture</strong><p>Unusual positioning or twisting of fingers, wrist or hand.</p></div>
+    <div class="info-card"><strong>Writing Difficulties</strong><p>Reduced writing speed, poor handwriting and difficulty writing for extended periods.</p></div>
+  </div>
+  <h3>Possible Causes and Contributing Factors</h3>
+  <p>Writer's Cramp is associated with abnormal functioning of brain networks responsible for controlling voluntary movements.</p>
+  <p><strong>The exact cause of Writer's Cramp is still not fully understood.</strong> Researchers are investigating the roles of brain functioning, genetic susceptibility and repetitive motor activities. However, no single cause has been established.</p>
+  <h3>Which Body Parts Are Affected?</h3>
+  <p>Writer's Cramp primarily affects the muscles involved in writing, particularly those in the fingers, hand and wrist. In some individuals, symptoms may also involve the forearm or extend to other parts of the upper limb.</p>
+  <p>The affected areas and severity can vary from person to person.</p>
+  <h3>Available Treatment Options</h3>
+  <p><strong>Currently, there is no universally established permanent cure for Writer's Cramp.</strong> However, several treatment approaches can help manage symptoms and improve writing ability:</p>
+  <ul>
+    <li><strong>Botulinum Toxin Injections:</strong> Help reduce excessive muscle contractions.</li>
+    <li><strong>Occupational Therapy:</strong> Helps improve hand control and develop alternative movement strategies.</li>
+    <li><strong>Specialized Writing Techniques:</strong> Modified pen grips, writing tools and alternative writing methods.</li>
+    <li><strong>Medication:</strong> Certain medications may be considered by specialists depending on individual symptoms.</li>
+  </ul>
+  <p>Treatment should be personalized and guided by a qualified neurologist or movement-disorder specialist. Treatment may improve symptoms, but results vary from person to person.</p>
+</section>
+
+<section class="card info-section research-objective" aria-labelledby="research-objective-heading">
+  <h2 id="research-objective-heading">Our Research Objective</h2>
+  <p>Writer's Cramp affects individuals differently. Some experience pain and tightness, while others report involuntary movements, trembling or difficulty controlling their fingers during writing.</p>
+  <p>Understanding these variations is important for studying the condition more deeply.</p>
+  <p>Our project uses <strong>Machine Learning algorithms and questionnaire-based patient data</strong> to explore different aspects of Writer's Cramp.</p>
+  <h3>What are we trying to understand?</h3>
+  <ol class="objective-list">
+    <li><strong>1. Possible Contributing Factors</strong>Explore reported factors such as family history, stress and intensive writing activities and their association with symptoms.</li>
+    <li><strong>2. Affected Body Regions</strong>Identify which parts of the hand and upper limb are most frequently reported as affected.</li>
+    <li><strong>3. Patient Experiences</strong>Understand what individuals experience while writing, including pain, tightness, trembling and difficulty controlling a pen.</li>
+    <li><strong>4. Symptom Progression</strong>Explore how symptoms develop and change over time.</li>
+    <li><strong>5. Patient Group Analysis</strong>Investigate patterns and similarities among different patient profiles using exploratory A/B/C grouping.</li>
+  </ol>
+  <div class="research-limit">
+    <h3 style="margin-top:0">Research Limitations</h3>
+    <p>Writer's Cramp is an uncommon neurological condition, and obtaining a sufficiently large dataset of affected individuals is challenging.</p>
+    <p>Our current research is based on a limited number of patient-reported records. Therefore, the patterns and relationships identified by our ML algorithms cannot be considered conclusive or generalized to the entire patient population.</p>
+    <p><strong>Our objective is to explore patterns, develop research-based insights and establish a foundation for future studies using larger and more diverse datasets.</strong></p>
+  </div>
+  <p class="disclaimer">This project is an exploratory research and decision-support prototype, not a medical diagnostic or treatment recommendation system.</p>
+</section>
+
+<p class="intro">An exploratory machine-learning study of reported characteristics in a small set of neurologist-confirmed Writer's Cramp patient records.</p>
+<div class="grid stats">
+ <div class="card"><div class="stat-top">Patient records <span class="dot"></span></div><div class="stat-value">11</div><div class="stat-foot">Dataset · Sheet1</div></div>
+ <div class="card"><div class="stat-top">Hypothesis A <span class="dot" style="background:#315efb"></span></div><div class="stat-value">3</div><div class="stat-foot">Young + reported family history</div></div>
+ <div class="card"><div class="stat-top">Hypothesis B <span class="dot" style="background:#0f9d8a"></span></div><div class="stat-value">4</div><div class="stat-foot">Young + no history + reported exposures</div></div>
+ <div class="card"><div class="stat-top">Hypothesis C <span class="dot" style="background:#d88a16"></span></div><div class="stat-value">2</div><div class="stat-foot">Older + no reported family history</div></div>
+</div>
+<div class="grid two">
+ <div class="card"><div class="sectionhead" style="margin-top:0"><div><h2>Hypothesis group distribution</h2><p>Patient count by exploratory grouping</p></div><span class="pill">n = 11</span></div>
+ <div class="barlist">
+  <div class="barrow"><span>A · Familial young</span><div class="track"><div class="fill" style="width:75%"></div></div><b>3</b></div>
+  <div class="barrow"><span>B · Young non-familial</span><div class="track"><div class="fill" style="width:100%;background:linear-gradient(90deg,#18b69e,#0f9d8a)"></div></div><b>4</b></div>
+  <div class="barrow"><span>C · Older non-familial</span><div class="track"><div class="fill" style="width:50%;background:linear-gradient(90deg,#f3bd5c,#d88a16)"></div></div><b>2</b></div>
+  <div class="barrow"><span>Other / Unknown</span><div class="track"><div class="fill" style="width:50%;background:#aab3c2"></div></div><b>2</b></div>
+ </div></div>
+ <div class="card"><div class="sectionhead" style="margin-top:0"><div><h2>Key observed pattern</h2><p>Exploratory questionnaire observation</p></div></div>
+ <div class="callout"><strong>Young + no reported family history: N = 4</strong><br>All four reported stress and prolonged, intensive writing before onset in this dataset.</div>
+ <p class="muted" style="font-size:12px">This describes reported co-occurrence in these records. It does not show that stress or writing caused the condition.</p></div>
+</div>
+<div class="sectionhead"><div><h2>What this project explores</h2><p>Research workflow at a glance</p></div></div>
+<div class="grid three">
+ <div class="card feature"><i>01</i><div><strong>Describe the dataset</strong><small>Summarise 11 patient records and available questionnaire features.</small></div></div>
+ <div class="card feature"><i>02</i><div><strong>Compare hypotheses</strong><small>Explore A/B/C groupings without treating them as confirmed subtypes.</small></div></div>
+ <div class="card feature"><i>03</i><div><strong>Demonstrate ML methods</strong><small>Compare classification, regression, validation and dimensionality reduction.</small></div></div>
+</div>
+<div class="warning" style="margin-top:16px"><strong>Important evaluation note:</strong> Several models report 100% accuracy, but n = 11 is extremely small. The scores must be audited for data leakage, target construction and validation design before being interpreted as model performance.</div>
+</section>
+
+<section class="page" id="patients">
+<p class="intro">Dataset summary from the executed Python analysis. Individual patient-level values are intentionally not reproduced here.</p>
+<div class="grid stats">
+ <div class="card"><div class="stat-top">Rows analysed</div><div class="stat-value">11</div><div class="stat-foot">Patient records</div></div>
+ <div class="card"><div class="stat-top">Columns</div><div class="stat-value">23</div><div class="stat-foot">Available dataset fields</div></div>
+ <div class="card"><div class="stat-top">Worksheet</div><div class="stat-value" style="font-size:24px">Sheet1</div><div class="stat-foot">Input workbook</div></div>
+ <div class="card"><div class="stat-top">Input file</div><div class="stat-value" style="font-size:18px">.xlsx</div><div class="stat-foot">writers cramp project.xlsx</div></div>
+</div>
+<div class="card"><h2 style="font-size:17px;margin-top:0">Dataset profile</h2><p class="muted" style="font-size:13px">The current script reports 11 records and 23 columns. To display a patient table, connect the original workbook to a backend and apply appropriate privacy controls. Do not publish identifiable patient information.</p><div class="tagrow"><span class="pill">Small sample</span><span class="pill">Questionnaire-based</span><span class="pill">Exploratory</span><span class="pill">Neurologist-confirmed records</span></div></div>
+</section>
+
+<section class="page" id="hypotheses">
+<p class="intro">The A/B/C labels are working hypotheses used to organise observed patterns in this dataset—not established clinical categories.</p>
+<div class="grid three">
+ <div class="card hypo"><span class="pill">Group A · n=3</span><h2>Young + family history</h2><p class="muted">Age below 25 with reported family history.</p></div>
+ <div class="card hypo b"><span class="pill" style="background:#e8f8f4;color:#087c6d">Group B · n=4</span><h2>Young + reported exposures</h2><p class="muted">Age below 25, no reported family history, and stress plus prolonged, intensive writing before onset.</p></div>
+ <div class="card hypo c"><span class="pill" style="background:#fff5e4;color:#94600c">Group C · n=2</span><h2>Older + no family history</h2><p class="muted">Age 40 or above with no reported family history.</p></div>
+</div>
+<div class="card hypo o" style="margin-top:16px"><span class="pill" style="background:#f0f2f6;color:#596579">Other / Unknown · n=2</span><h2>Insufficient information</h2><p class="muted">Records that do not meet the available A/B/C definitions.</p></div>
+<div class="callout" style="margin-top:16px">Observed in this dataset: among the four younger patients without reported family history, all four reported stress and prolonged, intensive writing before onset. This is an association in a very small sample, not causal evidence.</div>
+</section>
+
+<section class="page" id="models">
+<p class="intro">Metrics below are copied from the completed terminal run. They should be treated as preliminary until the evaluation pipeline is audited.</p>
+<div class="card"><div class="sectionhead" style="margin-top:0"><div><h2>Classification performance reported by script</h2><p>Accuracy values from this run</p></div><span class="pill">Preliminary</span></div>
+<div class="tablewrap"><table><thead><tr><th>Model</th><th>Accuracy</th><th>F1</th><th>Additional metric</th></tr></thead><tbody>
+<tr><td>Logistic Regression</td><td class="metric">1.000</td><td>1.000</td><td>Precision 1.000 · Recall 1.000 · AUC 1.000</td></tr>
+<tr><td>Logistic Regression + L1</td><td>0.667</td><td>0.667</td><td>Precision 0.500 · Recall 1.000 · AUC 0.750</td></tr>
+<tr><td>Logistic Regression + L2</td><td class="metric">1.000</td><td>1.000</td><td>Precision 1.000 · Recall 1.000 · AUC 1.000</td></tr>
+<tr><td>Polynomial Logistic Regression</td><td class="metric">1.000</td><td>1.000</td><td>AUC 1.000</td></tr>
+<tr><td>SVM Linear</td><td class="metric">1.000</td><td>1.000</td><td>—</td></tr>
+<tr><td>SVM RBF Kernel</td><td class="metric">1.000</td><td>1.000</td><td>—</td></tr>
+<tr><td>Naive Bayes</td><td class="metric">1.000</td><td>1.000</td><td>—</td></tr>
+<tr><td>Decision Tree</td><td>0.667</td><td>0.667</td><td>—</td></tr>
+<tr><td>MLP Neural Network</td><td class="metric">1.000</td><td>1.000</td><td>—</td></tr>
+</tbody></table></div></div>
+<div class="grid two" style="margin-top:16px">
+ <div class="card"><h2 style="font-size:17px;margin-top:0">Cross-validation summary</h2><div class="stat-value">1.000</div><div class="stat-foot">Reported mean accuracy · SD 0.000</div><p class="muted" style="font-size:12px">Precision, recall and F1 were also reported as mean 1.000 with SD 0.000.</p></div>
+ <div class="card"><h2 style="font-size:17px;margin-top:0">Bias–variance summary</h2><div class="stat-value">0.037</div><div class="stat-foot">Reported train–test accuracy gap</div><p class="muted" style="font-size:12px">Mean train accuracy 1.000; mean test accuracy 0.963.</p></div>
+</div>
+<div class="warning" style="margin-top:16px">A perfect score on a dataset of 11 records can result from leakage, duplicated/related samples, target-derived features, or an unstable split. These values are not evidence of clinical reliability or external generalisation.</div>
+</section>
+
+<section class="page" id="visuals">
+<p class="intro">A quick visual summary of the numerical results currently available from the terminal log. The nine generated chart files are stored separately in your project output folder.</p>
+<div class="grid two">
+ <div class="card"><h2 style="font-size:17px;margin-top:0">Reported model accuracy</h2><div class="chart" id="accuracyChart"></div><div class="chartnote">Bar heights show reported accuracy (0–1). Preliminary only.</div></div>
+ <div class="card"><h2 style="font-size:17px;margin-top:0">PCA explained variance</h2><div class="chart" id="pcaChart"></div><div class="chartnote">PC1 + PC2 explain 65.12% of variance in the reported PCA output.</div></div>
+</div>
+<div class="card" style="margin-top:16px"><h2 style="font-size:17px;margin-top:0">Charts generated by your Python analysis</h2><p class="muted" style="font-size:12px">These images are served from the project output folder by the Python backend.</p><div id="chartGallery" class="grid three"></div></div>
+</section>
+
+<section class="page" id="demo">
+<p class="intro">A UI demonstration of how a future model interface might collect inputs. This page does not run the trained Python model and does not produce a medical prediction.</p>
+<div class="grid two">
+ <div class="card"><h2 style="font-size:17px;margin-top:0">Experimental input form</h2>
+ <div class="formgrid">
+  <div class="field"><label>Age group</label><select id="age"><option value="young">Below 25</option><option value="older">40 or above</option><option value="other">25–39 / unknown</option></select></div>
+  <div class="field"><label>Reported family history</label><select id="family"><option value="yes">Yes</option><option value="no">No</option><option value="unknown">Unknown</option></select></div>
+  <div class="field"><label>Stress before onset reported?</label><select id="stress"><option value="yes">Yes</option><option value="no">No</option><option value="unknown">Unknown</option></select></div>
+  <div class="field"><label>Prolonged + intensive writing before onset?</label><select id="writing"><option value="yes">Yes</option><option value="no">No</option><option value="unknown">Unknown</option></select></div>
+ </div><button class="primary" id="classify">Show hypothesis rule match</button>
+ <div class="result callout" id="demoResult" aria-live="polite"></div>
+ </div>
+ <div class="card"><h2 style="font-size:17px;margin-top:0">What this demo does</h2><div class="featurelist">
+ <div class="feature"><i>1</i><div><strong>Checks the research grouping rules</strong><small>It matches only the A/B/C definitions shown in this project.</small></div></div>
+ <div class="feature"><i>2</i><div><strong>Does not estimate disease risk</strong><small>A group match is not a diagnosis, probability or prediction.</small></div></div>
+ <div class="feature"><i>3</i><div><strong>Does not call the ML model</strong><small>Connecting the saved preprocessing and trained estimator to a secure backend is a separate step.</small></div></div>
+ </div></div>
+</div>
+<div class="card" style="margin-top:16px">
+ <h2 style="font-size:17px;margin-top:0">Live Python ML model · Family-history demonstration</h2>
+ <p class="muted" style="font-size:12px">This calls the Logistic Regression pipeline trained by the Python backend using your cleaned project dataset. The target is <strong>self-reported family history</strong>—not Writer’s Cramp diagnosis and not A/B/C classification.</p>
+ <div class="formgrid">
+  <div class="field"><label>Age at onset (years)</label><input id="mlAge" type="number" min="1" max="100" value="20" style="width:100%;padding:11px;border:1px solid var(--line);border-radius:9px"></div>
+  <div class="field"><label>Current age (years)</label><input id="mlCurrentAge" type="number" min="1" max="120" value="22" style="width:100%;padding:11px;border:1px solid var(--line);border-radius:9px"></div>
+  <div class="field"><label>Stress reported</label><select id="mlStress"><option value="yes">Yes</option><option value="no">No</option><option value="unknown">Unknown</option></select></div>
+  <div class="field"><label>Prolonged + intensive writing reported</label><select id="mlWriting"><option value="yes">Yes</option><option value="no">No</option><option value="unknown">Unknown</option></select></div>
+  <div class="field"><label>Pain reported</label><select id="mlPain"><option value="yes">Yes</option><option value="no">No</option><option value="unknown">Unknown</option></select></div>
+  <div class="field"><label>Muscle tightness reported</label><select id="mlTightness"><option value="yes">Yes</option><option value="no">No</option><option value="unknown">Unknown</option></select></div>
+  <div class="field"><label>Tremor / shivering reported</label><select id="mlTremor"><option value="yes">Yes</option><option value="no">No</option><option value="unknown">Unknown</option></select></div>
+  <div class="field"><label>Spread to other parts reported</label><select id="mlSpread"><option value="yes">Yes</option><option value="no">No</option><option value="unknown">Unknown</option></select></div>
+ </div>
+ <button class="primary" id="runMl">Run Python Logistic Regression</button>
+ <div class="result callout" id="mlResult" aria-live="polite"></div>
+ <p class="muted" style="font-size:11px;margin-bottom:0">Important: the backend fits the model on all labelled records for this interactive demonstration. This is an in-sample technical demo, not an independently validated prediction. Unknown inputs are imputed using training-set medians.</p>
+</div>
+</section>
+
+<section class="page" id="research">
+<p class="intro">The project uses machine learning primarily to demonstrate methods and explore possible patterns in a small dataset.</p>
+<div class="grid two">
+ <div class="card"><h2 style="font-size:17px;margin-top:0">Research interpretation</h2><p>The current data shows an exploratory younger non-familial pattern in which stress and prolonged, intensive writing exposure are reported before onset in some patients. The data also allows comparison of younger and older onset characteristics.</p><p class="muted" style="font-size:12px">These observations are descriptive. They do not establish that stress, writing exposure or genetics causes Writer's Cramp.</p></div>
+ <div class="card"><h2 style="font-size:17px;margin-top:0">Limitations</h2><ul class="muted" style="font-size:13px;padding-left:18px"><li>Very small sample: n = 11.</li><li>Questionnaire-based reported features may be incomplete.</li><li>Model scores may be unstable and require leakage checks.</li><li>External generalisation cannot be established.</li><li>Not intended for diagnosis or clinical decision-making.</li></ul></div>
+</div>
+<div class="card" style="margin-top:16px"><h2 style="font-size:17px;margin-top:0">Recommended next technical steps</h2><ol class="muted" style="font-size:13px;padding-left:18px"><li>Audit target labels and remove any target-derived input features.</li><li>Use patient-level splitting and fit preprocessing only on training folds.</li><li>Report repeated stratified cross-validation where feasible, with uncertainty.</li><li>Compare against simple baselines and inspect confusion matrices.</li><li>Keep the sample size and limitations prominent in the report.</li></ol></div>
+</section>
+<div class="footer">Writer's Cramp ML Research Lab · Exploratory academic prototype · Not a medical device or diagnostic tool.</div>
+</main></div>
+<script>
+const titles={overview:"Research overview",patients:"Patient dataset",hypotheses:"A/B/C hypothesis analysis",models:"Machine learning models",visuals:"Visualisations",demo:"Experimental rule-match demo",research:"Research & limitations"};
+document.querySelectorAll(".nav button").forEach(btn=>btn.addEventListener("click",()=>{
+ document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));btn.classList.add("active");
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));document.getElementById(btn.dataset.page).classList.add("active");
+ document.getElementById("pageTitle").textContent=titles[btn.dataset.page];window.scrollTo({top:0,behavior:"smooth"});
+}));
+function drawBars(id,items,max){const el=document.getElementById(id);el.innerHTML=items.map(([name,val])=>`<div class="chartcol"><b>${val}%</b><div class="chartbar" style="height:${Math.max(4,val/max*155)}px"></div><span>${name}</span></div>`).join("")}
+drawBars("accuracyChart",[["Logistic",100],["L1",66.7],["L2",100],["Poly",100],["SVM-L",100],["SVM-RBF",100],["NB",100],["Tree",66.7],["MLP",100]],100);
+drawBars("pcaChart",[["PC1",46.08],["PC2",19.04]],100);
+document.getElementById("classify").addEventListener("click",()=>{
+ const age=document.getElementById("age").value,fam=document.getElementById("family").value,stress=document.getElementById("stress").value,writing=document.getElementById("writing").value;
+ let result="Other / Unknown — the entered values do not meet one of the current A/B/C rules.";
+ if(age==="young"&&fam==="yes")result="Group A rule match — young age with reported family history.";
+ else if(age==="young"&&fam==="no"&&stress==="yes"&&writing==="yes")result="Group B rule match — young age, no reported family history, and both reported exposures.";
+ else if(age==="older"&&fam==="no")result="Group C rule match — age 40 or above with no reported family history.";
+ const box=document.getElementById("demoResult");box.textContent=result+" This is only a research grouping rule match, not an ML prediction or medical diagnosis.";box.classList.add("show");
+});
+
+async function api(path, options={}) {
+ const response = await fetch(path, {headers:{'Content-Type':'application/json'}, ...options});
+ const data = await response.json();
+ if(!response.ok) throw new Error(data.error || 'Backend request failed');
+ return data;
+}
+async function connectBackend(){
+ const badge=document.getElementById('backendStatus');
+ try{
+  const health=await api('/api/health');
+  badge.textContent=health.model_ready?'● Python backend + ML model connected':'● Python backend connected';
+  badge.style.background='#effbf8';badge.style.color='#087c6d';
+  const summary=await api('/api/summary');
+  const groupMap={A:0,B:1,C:2};
+  const cards=document.querySelectorAll('#overview .stats .stat-value');
+  if(cards.length>=4){cards[0].textContent=summary.project.patients; cards[1].textContent=summary.groups[0]?.N ?? '—'; cards[2].textContent=summary.groups[1]?.N ?? '—'; cards[3].textContent=summary.groups[2]?.N ?? '—';}
+  const tbody=document.querySelector('#models tbody');
+  if(tbody && summary.models){tbody.innerHTML=summary.models.map(m=>`<tr><td>${m.Model}</td><td>${Number(m.Accuracy).toFixed(3)}</td><td>${Number(m.F1).toFixed(3)}</td><td>Precision ${Number(m.Precision).toFixed(3)} · Recall ${Number(m.Recall).toFixed(3)} · AUC ${m.ROC_AUC==null?'N/A':Number(m.ROC_AUC).toFixed(3)}</td></tr>`).join('');}
+  const charts=await api('/api/charts');
+  const gallery=document.getElementById('chartGallery');
+  gallery.innerHTML=charts.charts.map(file=>`<div class="card" style="padding:10px"><a href="/api/chart/${encodeURIComponent(file)}" target="_blank" rel="noopener"><img src="/api/chart/${encodeURIComponent(file)}" alt="${file}" style="width:100%;height:auto;border-radius:8px"></a><div class="chartnote">${file}</div></div>`).join('');
+ }catch(err){badge.textContent='● Backend not connected';badge.style.background='#fff1f1';badge.style.color='#b42332';console.error(err);}
+}
+connectBackend();
+function binaryOrUnknown(id){const v=document.getElementById(id).value;return v==='unknown'?null:v;}
+document.getElementById('runMl').addEventListener('click',async()=>{
+ const box=document.getElementById('mlResult');box.classList.add('show');box.textContent='Running the Python model…';
+ const payload={age_of_onset:document.getElementById('mlAge').value,current_age:document.getElementById('mlCurrentAge').value,
+ stress:binaryOrUnknown('mlStress'),writing:binaryOrUnknown('mlWriting'),pain:binaryOrUnknown('mlPain'),tightness:binaryOrUnknown('mlTightness'),tremor:binaryOrUnknown('mlTremor'),spread:binaryOrUnknown('mlSpread')};
+ try{const r=await api('/api/ml-estimate',{method:'POST',body:JSON.stringify(payload)});
+  box.innerHTML=`<strong>${r.predicted_label}</strong><br>Model probability for “Yes”: ${(r.probability_yes*100).toFixed(1)}%<br>Model probability for “No”: ${(r.probability_no*100).toFixed(1)}%<br><br><span style="font-size:12px">${r.note}</span>`;
+ }catch(e){box.textContent=e.message;}
+});
+
+</script>
+</body></html>

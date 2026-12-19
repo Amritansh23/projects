@@ -1,0 +1,88 @@
+
+==============================================================================
+WRITER'S CRAMP - COMPLETE MACHINE LEARNING RESEARCH ANALYSIS
+==============================================================================
+
+1. DATASET
+   Input file : writers cramp project.xlsx
+   Sheet      : Sheet1
+   Patients   : 11
+   Columns    : 23
+
+2. A/B/C HYPOTHESIS ANALYSIS
+   Definitions:
+   A = Young (<25) + reported family history
+   B = Young (<25) + no reported family history +
+       stress + prolonged + intensive writing before onset
+   C = Older (>=40) + no reported family history
+   Group counts: A=3, B=4, C=2, Other/Unknown=2
+   A -> P5, P6, P7
+   B -> P1, P2, P10, P11
+   C -> P8, P9
+
+3. KEY OBSERVED DATA PATTERNS
+   Young + no family history: N=4; stress=4; prolonged + intensive writing=4; both=4.
+   Interpretation: this is an exploratory questionnaire pattern, not proof of causation.
+
+4. LOGISTIC REGRESSION / REGULARIZATION
+   Logistic Regression: Accuracy=1.000 Precision=1.000 Recall=1.000 F1=1.000 ROC-AUC=1.0
+   Logistic Regression + L1: Accuracy=0.667 Precision=0.500 Recall=1.000 F1=0.667 ROC-AUC=0.75
+   Logistic Regression + L2: Accuracy=1.000 Precision=1.000 Recall=1.000 F1=1.000 ROC-AUC=1.0
+   Polynomial Logistic Regression: Accuracy=1.000 Precision=1.000 Recall=1.000 F1=1.000 ROC-AUC=1.0
+
+5. SVM / KERNEL METHODS
+   SVM Linear: Accuracy=1.000, F1=1.000
+   SVM RBF Kernel: Accuracy=1.000, F1=1.000
+
+6. NAIVE BAYES
+   Accuracy=1.000, F1=1.000
+
+7. DECISION TREE
+   Accuracy=0.667, F1=0.667
+
+8. POLYNOMIAL FEATURE MAPPING
+   Degree-2 mapping + logistic regression: Accuracy=1.000, F1=1.000
+
+9. NEURAL NETWORK
+   MLP: Accuracy=1.000, F1=1.000
+
+10. REGRESSION
+   Linear Regression: MAE=3.8032494422042467, RMSE=4.407589641108365, R2=-2.415709264950465
+   Ridge (L2): MAE=2.9471143542485327, RMSE=4.490919904601542, R2=-2.5460855542059475
+   Lasso (L1): MAE=0.11493104844572866, RMSE=0.12266549707511157, R2=0.9973544045410665
+
+11. CROSS-VALIDATION & GENERALIZATION
+   accuracy: mean=1.000, SD=0.000
+   precision: mean=1.000, SD=0.000
+   recall: mean=1.000, SD=0.000
+   f1: mean=1.000, SD=0.000
+   External generalization: cannot be established from n=11.
+
+12. BIAS-VARIANCE
+   Mean train accuracy=1.0; Mean test accuracy=0.9629629629629629; gap=0.03703703703703709
+   Interpretation: results can be unstable because the sample is very small.
+
+13. PCA
+   PC1: 46.08% explained variance
+   PC2: 19.04% explained variance
+
+14. ERROR ANALYSIS
+   Classification prediction records: 27
+   Misclassified records: 2
+   Detailed patient/model errors are stored in ML_Predictions and Error_Analysis.
+
+15. FINAL RESEARCH INTERPRETATION
+   The current data shows an exploratory younger non-familial pattern in which stress and prolonged + intensive writing exposure are reported before onset in some patients. The data also allows comparison of younger and older onset characteristics.
+   These observations are NOT evidence that stress, writing or genetics causes Writer's Cramp.
+
+16. FINAL MODEL SUMMARY
+   ML is being used primarily to demonstrate CS229/Andrew Ng concepts and to explore patterns. The present n=11 dataset is not sufficient for clinically reliable prediction or population-level generalization.
+
+17. OUTPUT FILES
+   Excel:  /mnt/data/writers_cramp_integrated_project/writers_cramp_project_outputs/writers_cramp_FINAL_complete_ML_analysis.xlsx
+   Charts: /mnt/data/writers_cramp_integrated_project/writers_cramp_project_outputs/charts
+   Number of charts: 9
+
+==============================================================================
+ANALYSIS COMPLETED SUCCESSFULLY
+==============================================================================
